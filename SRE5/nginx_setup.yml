@@ -1,0 +1,23 @@
+---
+- name: Configure web server with Nginx
+  hosts: webserver
+  become: true
+
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Replace default page with a custom message
+      copy:
+        content: "<h1>Hello from Ansible@!</h1>"
+        dest: /var/www/html/index.nginx-debian.html
+
